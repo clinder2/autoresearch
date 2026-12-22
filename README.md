@@ -39,6 +39,37 @@ uv run train.py
 
 If the above commands all work ok, your setup is working and you can go into autonomous research mode.
 
+## PACE PHOENIX CPU Training (Distributed Hyperparameter Search)
+
+For running distributed hyperparameter grid search on Georgia Tech's PACE PHOENIX CPU cluster:
+
+```bash
+# On PACE PHOENIX login node:
+chmod +x run_pace_phoenix.sh
+
+# Test mode (interactive, 2 workers, limited grid)
+./run_pace_phoenix.sh --test
+
+# Generate SLURM submission script
+./run_pace_phoenix.sh --slurm
+
+# Submit to SLURM queue
+sbatch submit_pace_phoenix.sh
+
+# Monitor progress
+tail -f logs/train_*.log
+```
+
+**Features:**
+- Automatically detects SLURM environment
+- Initializes venv and installs dependencies
+- Prepares data if needed
+- Distributes hyperparameter configurations across CPU cores using `multiprocessing.Pool.starmap()`
+- Logs all output to `logs/train_YYYYMMDD_HHMMSS.log`
+- Appends results to `results.tsv`
+
+For detailed documentation and customization options, see [PACE_PHOENIX_README.md](PACE_PHOENIX_README.md) and [PACE_QUICK_START.sh](PACE_QUICK_START.sh).
+
 ## Running the agent
 
 Simply spin up your Claude/Codex or whatever you want in this repo (and disable all permissions), then you can prompt something like:
